@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "paranine": {
+      // Use the OpenAI-compatible package, not the built-in "openai" provider
+      // (that one uses the Responses API, which this connection doesn't use).
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Paranine",
+      "options": {
+        "baseURL": "https://sovereign.paranine.com/v1",
+        "apiKey": "{env:P9_API_KEY}"
+      },
+      "models": {
+        "paranine/gpt-oss-120b(high)": {
+          "name": "P/9 gpt-oss-120b"
+        },
+        "paranine/qwen-3.8-27b": {
+          "name": "P/9 Qwen 3.8 27B",
+          "attachment": true,
+          // Keep this limit, or long requests fail with 400 max_tokens_exceeds_model_limit.
+          "limit": { "context": 32768, "output": 8192 }
+        }
+      }
+    }
+  }
+}
